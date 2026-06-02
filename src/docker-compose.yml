@@ -1,0 +1,18 @@
+name: dot-net-fecdb9ba
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: dot-net-fecdb9ba
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrong@Password123
+      - MSSQL_PID=Developer
+    volumes:
+      - sql_data:/var/opt/mssql
+
+volumes:
+  sql_data:
+    name: dot-net-fecdb9ba-sql-server

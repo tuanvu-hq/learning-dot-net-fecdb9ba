@@ -1,0 +1,46 @@
+@{
+    string columnName = ViewData["ColumnName"]?.ToString() ?? "";
+    string displayName = ViewData["DisplayName"]?.ToString() ?? "";
+    string currentSortBy = ViewBag.CurrentSortBy as string ?? "";
+    SortOrderOptions currentOrder = ViewBag.CurrentSortOrder ?? SortOrderOptions.ASC;
+    var nextOrder = (currentSortBy == columnName && currentOrder == SortOrderOptions.ASC)
+    ? SortOrderOptions.DESC : SortOrderOptions.ASC;
+}
+
+<th class="h-12 px-4 text-left align-middle font-medium text-slate-500">
+    <a asp-controller="Persons" asp-action="Index" asp-route-searchBy="@ViewBag.CurrentSearchBy"
+       asp-route-searchString="@ViewBag.CurrentSearchString" asp-route-sortBy="@columnName"
+       asp-route-sortOrder="@nextOrder"
+       class="inline-flex items-center gap-1.5 group hover:text-slate-900 transition-colors">
+        @displayName
+
+        @if (currentSortBy == columnName)
+        {
+            if (currentOrder == SortOrderOptions.ASC)
+            {
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                     class="text-slate-900">
+                    <path d="m18 15-6-6-6 6" />
+                </svg>
+            }
+            else
+            {
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                     class="text-slate-900">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            }
+        }
+        else
+        {
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 class="opacity-0 group-hover:opacity-40 transition-opacity">
+                <path d="m7 15 5 5 5-5" />
+                <path d="m7 9 5-5 5 5" />
+            </svg>
+        }
+    </a>
+</th>

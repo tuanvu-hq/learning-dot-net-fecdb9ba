@@ -1,0 +1,52 @@
+[
+    {
+        "PersonID": "4e7c3b9a-72d1-4b7e-9f3a-225916f84812",
+        "PersonName": "Elena Rodriguez",
+        "Email": "elena.rod@madrid.es",
+        "Address": "Calle Mayor 12",
+        "CountryID": "f79069e0-6b8e-4a4a-8a1c-4b7c9598c29e",
+        "Gender": "Female",
+        "DateOfBirth": "1995-07-22",
+        "ReceiveNewsLetters": true
+    },
+    {
+        "PersonID": "82af5641-6924-4d8e-b12a-3309a471c56b",
+        "PersonName": "Lars Nielsen",
+        "Email": "lars.n@nordic.com",
+        "Address": "Vesterbrogade 4",
+        "CountryID": "569d0f34-2e7d-4f6b-8b39-8c7c9e0d9f3a",
+        "Gender": "Male",
+        "DateOfBirth": "1982-12-05",
+        "ReceiveNewsLetters": false
+    },
+    {
+        "PersonID": "c20498db-4177-4a11-bc84-399081e64627",
+        "PersonName": "Mei Chen",
+        "Email": "mei.chen@tech-hk.com",
+        "Address": "Nathan Road 45",
+        "CountryID": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6",
+        "Gender": "Female",
+        "DateOfBirth": "1990-03-30",
+        "ReceiveNewsLetters": true
+    },
+    {
+        "PersonID": "1739f67a-e490-449e-990a-66914560ea54",
+        "PersonName": "Oliver Smith",
+        "Email": "oliver.s@outback.au",
+        "Address": "George St 101",
+        "CountryID": "de305d54-75b4-4314-8a85-3e7e623593d6",
+        "Gender": "Male",
+        "DateOfBirth": "1987-10-18",
+        "ReceiveNewsLetters": true
+    },
+    {
+        "PersonID": "f29db42a-5a3d-4c3d-8e4a-8812739a4b8c",
+        "PersonName": "Zahra Mansour",
+        "Email": "zahra.m@cairo.eg",
+        "Address": "Zamalek Island",
+        "CountryID": "67176e5f-e311-470e-85a0-692b4520a88b",
+        "Gender": "Female",
+        "DateOfBirth": "1993-01-14",
+        "ReceiveNewsLetters": false
+    }
+]

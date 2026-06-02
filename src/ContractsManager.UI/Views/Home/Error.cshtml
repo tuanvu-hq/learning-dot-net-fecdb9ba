@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Error";
+
+    var requestId = System.Diagnostics.Activity.Current?.Id ?? Context.TraceIdentifier;
+    var showRequestId = !string.IsNullOrEmpty(requestId);
+}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 text-center bg-white p-8 rounded-xl shadow-md border border-gray-100">
+        <div>
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 text-red-600 mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                     stroke="currentColor" class="w-10 h-10">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                </svg>
+            </div>
+
+            <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">
+                Oops!
+            </h1>
+            <h2 class="mt-2 text-lg font-medium text-gray-600">
+                An error occurred while processing your request.
+            </h2>
+        </div>
+
+        <div class="border-t border-gray-200 pt-6">
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="mb-4 p-3 bg-red-50 rounded-lg border border-red-100 text-left">
+                    <span class="text-xs font-bold uppercase tracking-wide text-red-700 block mb-1">Details:</span>
+                    <p class="text-sm font-mono text-red-600 break-words">@ViewBag.ErrorMessage</p>
+                </div>
+            }
+            else
+            {
+                <p class="text-sm text-gray-500 leading-relaxed mb-4">
+                    We've been automatically notified about this issue and our team is looking into it.
+                </p>
+            }
+
+            @if (showRequestId)
+            {
+                <div
+                    class="inline-flex items-center gap-x-1.5 rounded-md bg-gray-100 px-3 py-1.5 text-xs font-mono font-medium text-gray-800 border border-gray-200">
+                    <span class="text-gray-500 font-sans">Request ID:</span>
+                    <span class="text-red-600 select-all">@requestId</span>
+                </div>
+            }
+        </div>
+
+        <div class="pt-2">
+            <a href="/"
+               class="w-full inline-flex justify-center py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-150">
+                Return Home
+            </a>
+        </div>
+    </div>
+</div>

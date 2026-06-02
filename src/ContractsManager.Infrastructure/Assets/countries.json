@@ -1,0 +1,22 @@
+[
+    {
+        "CountryID": "67176E5F-E311-470E-85A0-692B4520A88B",
+        "CountryName": "United States"
+    },
+    {
+        "CountryID": "A1B2C3D4-E5F6-47A8-B9C0-D1E2F3A4B5C6",
+        "CountryName": "Japan"
+    },
+    {
+        "CountryID": "F79069E0-6B8E-4A4A-8A1C-4B7C9598C29E",
+        "CountryName": "Brazil"
+    },
+    {
+        "CountryID": "569D0F34-2E7D-4F6B-8B39-8C7C9E0D9F3A",
+        "CountryName": "Norway"
+    },
+    {
+        "CountryID": "DE305D54-75B4-4314-8A85-3E7E623593D6",
+        "CountryName": "Australia"
+    }
+]

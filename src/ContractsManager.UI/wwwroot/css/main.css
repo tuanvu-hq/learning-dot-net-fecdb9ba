@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+@source "../../**/*.cshtml";
+@source "../../**/*.razor";

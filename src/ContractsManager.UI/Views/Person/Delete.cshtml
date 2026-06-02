@@ -1,0 +1,55 @@
+@model PersonResponse
+
+@{
+    ViewBag.Title = "Delete Person";
+}
+
+<div class="mx-auto max-w-lg py-12">
+    <div class="mb-6">
+        <a asp-controller="Person" asp-action="Index"
+           class="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                <path d="m15 18-6-6 6-6" />
+            </svg>
+            Cancel and Go Back
+        </a>
+    </div>
+
+    <div class="rounded-xl border border-red-200 bg-white shadow-sm overflow-hidden">
+        <div class="p-6 bg-red-50 border-b border-red-100">
+            <h1 class="text-xl font-bold text-red-900">Are you absolutely sure?</h1>
+            <p class="text-sm text-red-700 mt-1">
+                This action cannot be undone. This will permanently delete the record for
+                <strong>@Model.PersonName</strong>.
+            </p>
+        </div>
+
+        <form asp-controller="Person" asp-action="Delete" method="post" class="p-6 space-y-6">
+            @* Pass the ID to match your PersonUpdateRequest *@
+            <input type="hidden" name="PersonID" value="@Model.PersonID" />
+
+            <div class="space-y-3">
+                <label class="text-sm font-medium text-slate-900">
+                    To confirm, verify the person's name below:
+                </label>
+                <input type="text" name="PersonName" placeholder="@Model.PersonName" required
+                       class="flex h-10 w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-500" />
+                <p class="text-xs text-slate-400 italic">Name is provided for verification purposes.</p>
+                <span asp-validation-for="PersonName" class="text-xs text-red-600"></span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button type="submit"
+                        class="inline-flex items-center justify-center rounded-md bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600">
+                    Confirm Deletion
+                </button>
+
+                <a asp-action="Index"
+                   class="inline-flex items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-medium text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors">
+                    No, keep this person
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

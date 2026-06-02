@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="src/ContractsManager.Core/ContractsManager.Core.csproj" />
+  <Project Path="src/ContractsManager.Infrastructure/ContractsManager.Infrastructure.csproj" />
+  <Project Path="src/ContractsManager.UI/ContractsManager.UI.csproj" />
+  
+  <Project Path="tests/ContractsManager.ServiceTest/ContractsManager.ServiceTest.csproj" />
+  <Project Path="tests/ContractsManager.ControllerTest/ContractsManager.ControllerTest.csproj" />
+  <Project Path="tests/ContractsManager.IntegrationTest/ContractsManager.IntegrationTest.csproj" />
+</Solution>

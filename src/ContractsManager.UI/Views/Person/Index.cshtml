@@ -1,0 +1,128 @@
+@model IEnumerable<PersonResponse>
+
+@{
+    ViewBag.Title = "People";
+}
+
+<form asp-controller="Person" asp-action="Index" method="get">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative min-w-[180px]">
+            <select name="searchBy"
+                    class="flex h-9 w-full items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+
+                @foreach (var field in (Dictionary<string, string>)ViewBag.SearchFields)
+                {
+                    <option value="@field.Key" selected="@(field.Key == ViewBag.CurrentSearchBy ? "selected" : null)">
+                        @field.Value
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="flex w-full max-w-sm items-center space-x-2">
+            <input type="search" name="searchString" placeholder="Search persons..."
+                   value="@Context.Request.Query["searchString"]"
+                   class="flex h-9 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" />
+
+            <button type="submit"
+                    class="inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950">
+                Search
+            </button>
+
+            @if (!string.IsNullOrEmpty(ViewBag.CurrentSearchString))
+            {
+                <a asp-controller="Person" asp-action="Index"
+                   class="text-sm text-slate-500 hover:text-slate-900 transition-colors">
+                    Reset
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-4 py-8">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-semibold tracking-tight text-slate-900">People</h1>
+            <a asp-controller="Person" asp-action="Create"
+               class="inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 transition-colors">
+                Add Person
+            </a>
+        </div>
+
+        <div class="rounded-md border border-slate-200 bg-white">
+            <div class="relative w-full overflow-auto">
+                <table class="w-full caption-bottom text-sm">
+                    <thead class="border-b bg-slate-50/50">
+                        <tr class="transition-colors hover:bg-muted/50">
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.PersonName) }, { "DisplayName", "Name" }
+                            })
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.Email) }, { "DisplayName", "Email" }
+                            })
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.DateOfBirth) }, { "DisplayName", "Date of Birth" }
+                            })
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.Age) }, { "DisplayName", "Age" }
+                            })
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.Gender) }, { "DisplayName", "Gender" }
+                            })
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.Country) }, { "DisplayName", "Country" }
+                            })
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.Address) }, { "DisplayName", "Address" }
+                            })
+                            @await Html.PartialAsync("_GridColumnHeader", new ViewDataDictionary(ViewData) {
+                                { "ColumnName", nameof(PersonResponse.ReceiveNewsLetters) }, { "DisplayName", "Newsletter" }
+                            })
+                            <th class="p-4 align-middle font-medium text-slate-500">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="[&_tr:last-child]:border-0">
+                        @foreach (var person in Model)
+                        {
+                            <tr class="border-b transition-colors hover:bg-slate-50">
+                                <td class="p-4 align-middle font-medium text-slate-900">@person.PersonName</td>
+                                <td class="p-4 align-middle text-slate-600">@person.Email</td>
+                                <td class="p-4 align-middle text-slate-600">@person.DateOfBirth?.ToString("dd MMM yyyy")
+                                </td>
+                                <td class="p-4 align-middle text-slate-600">@person.Age</td>
+                                <td class="p-4 align-middle text-slate-600">@person.Gender</td>
+                                <td class="p-4 align-middle text-slate-600">@person.Country</td>
+                                <td class="p-4 align-middle text-slate-600">@person.Address</td>
+                                <td class="p-4 align-middle">
+                                    @if (person.ReceiveNewsLetters)
+                                    {
+                                        <span
+                                            class="inline-flex items-center rounded-full border border-emerald-500/20 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                                            Subscribed
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span
+                                            class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-500">
+                                            No
+                                        </span>
+                                    }
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <a asp-controller="Person" asp-action="Edit" asp-route-personID="@person.PersonID"
+                                       class="inline-flex items-center justify-center rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-200">
+                                        Edit
+                                    </a>
+                                    <a asp-controller="Person" asp-action="Delete" asp-route-personID="@person.PersonID"
+                                       class="inline-flex items-center justify-center rounded-md border border-red-200 bg-white px-3 py-1.5 text-sm font-medium text-red-600 shadow-sm transition-colors hover:bg-red-50">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</form>
